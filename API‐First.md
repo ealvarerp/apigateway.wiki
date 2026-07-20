@@ -6,6 +6,8 @@ The 5-Step API-First Workflow1.
 4. Code Generation: Use automation tools to generate boilerplate server scaffolding and client SDKs directly from the contract.
 5. Testing & Deployment: Run contract tests to ensure the implementation matches the design, then deploy and automatically publish documentation.
 
+***
+
 Implementation Example (OpenAPI 3.0 YAML)This is a standard template for a minimal API contract.
 
 openapi: 3.0.3
