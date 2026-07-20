@@ -1,15 +1,22 @@
-The 5-Step API-First Workflow1. 
-1. Design & Define: Write the API contract using OpenAPI (YAML/JSON) or AsyncAPI before writing any application code.
+# API-First Development Methodology
 
-2. Review & Iterate: Gather feedback from stakeholders, frontend developers, and product managers to validate the business logic.
-3. Mock & Parallel Dev: Generate a mock server immediately so frontend teams can build UI while backend teams write business logic.
-4. Code Generation: Use automation tools to generate boilerplate server scaffolding and client SDKs directly from the contract.
-5. Testing & Deployment: Run contract tests to ensure the implementation matches the design, then deploy and automatically publish documentation.
+Design the API contract first, write code second. The contract serves as the single source of truth, enabling frontend and backend teams to work in parallel.
 
-***
+## The 5-Step API-First Workflow
 
-Implementation Example (OpenAPI 3.0 YAML)This is a standard template for a minimal API contract.
+* **1. Design & Define:** Write the API contract using OpenAPI (YAML/JSON) or AsyncAPI before writing any application code.
+* **2. Review & Iterate:** Gather feedback from stakeholders, frontend developers, and product managers to validate the business logic.
+* **3. Mock & Parallel Dev:** Generate a mock server immediately so frontend teams can build UI while backend teams write business logic.
+* **4. Code Generation:** Use automation tools to generate boilerplate server scaffolding and client SDKs directly from the contract.
+* **5. Testing & Deployment:** Run contract tests to ensure the implementation matches the design, then deploy and automatically publish documentation.
 
+---
+
+## Implementation Example (OpenAPI 3.0 YAML)
+
+This is a standard template for a minimal API contract.
+
+```yaml
 openapi: 3.0.3
 info:
   title: User Management API
@@ -26,7 +33,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/User'
+                  \$ref: '#/components/schemas/User'
 components:
   schemas:
     User:
@@ -36,5 +43,4 @@ components:
           type: integer
         name:
           type: string
-
-
+```
