@@ -1,5 +1,30 @@
 # Microservices Architecture Design Patterns
 
+```mermaid
+mindmap
+  root((Microservices<br/>Design Patterns))
+    Decomposition Patterns
+      Decomposition by Business Capability
+      Decomposition by Subdomain (DDD)
+      Strangler Fig Pattern
+    Integration & Comm
+      API Gateway
+      BFF (Backend for Frontends)
+      Aggregator Pattern
+    Data Management
+      Database-per-Service
+      CQRS (Command Query Segregation)
+      Event Sourcing
+    Distributed Transactions
+      Saga Orchestration
+      Saga Choreography
+      Compensating Transactions
+    Observability & Resilience
+      Circuit Breaker
+      Bulkhead Isolation
+      Distributed Tracing
+```
+
 This catalog contains the structural, transactional, and operational patterns required to design decoupled, resilient, and highly scalable distributed systems.
 
 ---
@@ -57,28 +82,3 @@ Distributed networks are prone to failures. These patterns isolate issues to gua
 # Microservices Design Patterns Map
 
 This structural diagram categorizes the essential microservices patterns into five core architectural operational groups.
-
-```mermaid
-mindmap
-  root((Microservices<br/>Design Patterns))
-    Decomposition Patterns
-      Decomposition by Business Capability
-      Decomposition by Subdomain (DDD)
-      Strangler Fig Pattern
-    Integration & Comm
-      API Gateway
-      BFF (Backend for Frontends)
-      Aggregator Pattern
-    Data Management
-      Database-per-Service
-      CQRS (Command Query Segregation)
-      Event Sourcing
-    Distributed Transactions
-      Saga Orchestration
-      Saga Choreography
-      Compensating Transactions
-    Observability & Resilience
-      Circuit Breaker
-      Bulkhead Isolation
-      Distributed Tracing
-```
