@@ -52,3 +52,33 @@ Distributed networks are prone to failures. These patterns isolate issues to gua
 * **Circuit Breaker:** Prevents a microservice from repeatedly calling a failing downstream dependency. Once a failure threshold is crossed, the circuit opens, instantly failing fast or returning default fallback data to save system resources.
 * **Bulkhead Pattern:** Isolates resources (like CPU, memory, or thread pools) into bounded compartments. If one service crashes under heavy load, the failure is contained, and the rest of the application remains stable.
 * **Log Aggregation & Distributed Tracing:** Collects distributed logs into a central index (OpenSearch/ELK) and uses unique Trace IDs to track a user request across multiple asynchronous microservice boundaries.
+
+
+# Microservices Design Patterns Map
+
+This structural diagram categorizes the essential microservices patterns into five core architectural operational groups.
+
+```mermaid
+mindmap
+  root((Microservices<br/>Design Patterns))
+    Decomposition Patterns
+      Decomposition by Business Capability
+      Decomposition by Subdomain (DDD)
+      Strangler Fig Pattern
+    Integration & Comm
+      API Gateway
+      BFF (Backend for Frontends)
+      Aggregator Pattern
+    Data Management
+      Database-per-Service
+      CQRS (Command Query Segregation)
+      Event Sourcing
+    Distributed Transactions
+      Saga Orchestration
+      Saga Choreography
+      Compensating Transactions
+    Observability & Resilience
+      Circuit Breaker
+      Bulkhead Isolation
+      Distributed Tracing
+```
