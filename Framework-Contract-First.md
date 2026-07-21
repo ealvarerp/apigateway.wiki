@@ -1,3 +1,4 @@
+ ###
  ┌────────────────────────┐
  │   1. API Design &      │◄─── Single Source of Truth (YAML/JSON)
  │   OpenAPI Spec (OAS)   │
@@ -5,7 +6,7 @@
              │
              ▼
  ┌────────────────────────┐
- │   2. Stakeholder      │─── Product, Frontend, Backend & QA Align
+ │   2. Stakeholder       │─── Product, Frontend, Backend & QA Align
  │   Review & Linting     │
  └───────────┬────────────┘
              │
