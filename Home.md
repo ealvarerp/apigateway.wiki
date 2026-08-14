@@ -23,6 +23,9 @@
 # Kong API
 - Kong (https://github.com/ealvarerp/apigateway/wiki/Kong-API)
 
+# kafka
+[kafka best practice](https://github.com/ealvarerp/apigateway/wiki/kafka-best-practice)
+
 # Code Reviews y Engineering Best Practices
 - [sa ‐ code‐reviews‐and‐engineering‐best‐practices](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-code%E2%80%90reviews%E2%80%90and%E2%80%90engineering%E2%80%90best%E2%80%90practices)
 
