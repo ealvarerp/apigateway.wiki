@@ -1,5 +1,6 @@
 
 # API
+[API Gateway Architecture & Request Lifecycle](https://github.com/ealvarerp/apigateway/wiki/API-Gateway-Architecture-&-Request-Lifecycle)
 # KONG 
 
 # MICROSERVICES 
