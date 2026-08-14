@@ -1,3 +1,186 @@
+# Kafka Best Practices for Spring Boot - Index
+
+## Table of Contents
+
+- [1. Purpose](#1-purpose)
+- [2. Scope](#2-scope)
+
+- [3. Core Architecture Principles](#3-core-architecture-principles)
+  - [3.1 Treat events as first-class contracts](#31-treat-events-as-first-class-contracts)
+  - [3.2 Use explicit delivery semantics](#32-use-explicit-delivery-semantics)
+  - [3.3 Design for failure](#33-design-for-failure)
+  - [3.4 Keep business logic independent from Kafka details](#34-keep-business-logic-independent-from-kafka-details)
+
+- [4. Topic Design Best Practices](#4-topic-design-best-practices)
+  - [4.1 Use clear topic naming](#41-use-clear-topic-naming)
+  - [4.2 Decide partition strategy intentionally](#42-decide-partition-strategy-intentionally)
+  - [4.3 Start with a moderate number of partitions](#43-start-with-a-moderate-number-of-partitions)
+  - [4.4 Use replication for durability](#44-use-replication-for-durability)
+  - [4.5 Define retention policy intentionally](#45-define-retention-policy-intentionally)
+  - [4.6 Use log compaction for state topics](#46-use-log-compaction-for-state-topics)
+
+- [5. Message Design Best Practices](#5-message-design-best-practices)
+  - [5.1 Keep messages small](#51-keep-messages-small)
+  - [5.2 Use stable message keys](#52-use-stable-message-keys)
+  - [5.3 Include useful headers](#53-include-useful-headers)
+  - [5.4 Version events](#54-version-events)
+  - [5.5 Avoid tightly coupling services to internal models](#55-avoid-tightly-coupling-services-to-internal-models)
+
+- [6. Spring Boot Kafka Configuration Best Practices](#6-spring-boot-kafka-configuration-best-practices)
+  - [6.1 Use Spring Boot autoconfiguration as the baseline](#61-use-spring-boot-autoconfiguration-as-the-baseline)
+  - [6.2 Recommended base configuration](#62-recommended-base-configuration)
+  - [6.3 Avoid auto-commit for business-critical consumers](#63-avoid-auto-commit-for-business-critical-consumers)
+  - [6.4 Use manual immediate acknowledgment for clarity](#64-use-manual-immediate-acknowledgment-for-clarity)
+
+- [7. Producer Best Practices](#7-producer-best-practices)
+  - [7.1 Use KafkaTemplate for production code](#71-use-kafkatemplate-for-production-code)
+  - [7.2 Always use a message key when ordering matters](#72-always-use-a-message-key-when-ordering-matters)
+  - [7.3 Handle send completion asynchronously](#73-handle-send-completion-asynchronously)
+  - [7.4 Do not use fire-and-forget for critical events](#74-do-not-use-fire-and-forget-for-critical-events)
+  - [7.5 Use idempotent producer settings](#75-use-idempotent-producer-settings)
+  - [7.6 Use compression for throughput](#76-use-compression-for-throughput)
+  - [7.7 Use the outbox pattern for database plus Kafka consistency](#77-use-the-outbox-pattern-for-database-plus-kafka-consistency)
+
+- [8. Consumer Best Practices](#8-consumer-best-practices)
+  - [8.1 Use consumer groups intentionally](#81-use-consumer-groups-intentionally)
+  - [8.2 Make consumers idempotent](#82-make-consumers-idempotent)
+  - [8.3 Commit offsets after successful processing](#83-commit-offsets-after-successful-processing)
+  - [8.4 Keep listener processing fast](#84-keep-listener-processing-fast)
+  - [8.5 Match concurrency to partitions](#85-match-concurrency-to-partitions)
+  - [8.6 Use batch listeners carefully](#86-use-batch-listeners-carefully)
+  - [8.7 Handle rebalancing safely](#87-handle-rebalancing-safely)
+
+- [9. Error Handling and Retry Strategy](#9-error-handling-and-retry-strategy)
+  - [9.1 Distinguish retryable and non-retryable errors](#91-distinguish-retryable-and-non-retryable-errors)
+  - [9.2 Use a dead-letter topic](#92-use-a-dead-letter-topic)
+  - [9.3 Use Spring Kafka CommonErrorHandler](#93-use-spring-kafka-commonerrorhandler)
+  - [9.4 Consider non-blocking retry topics](#94-consider-non-blocking-retry-topics)
+  - [9.5 Preserve original headers in DLT messages](#95-preserve-original-headers-in-dlt-messages)
+
+- [10. Deserialization and Schema Handling](#10-deserialization-and-schema-handling)
+  - [10.1 Use ErrorHandlingDeserializer](#101-use-errorhandlingdeserializer)
+  - [10.2 Configure trusted packages for JSON](#102-configure-trusted-packages-for-json)
+  - [10.3 Use schema registry for strong contracts](#103-use-schema-registry-for-strong-contracts)
+  - [10.4 Treat deserialization errors as poison pills](#104-treat-deserialization-errors-as-poison-pills)
+
+- [11. Reliability and Delivery Semantics](#11-reliability-and-delivery-semantics)
+  - [11.1 At-least-once is usually the practical default](#111-at-least-once-is-usually-the-practical-default)
+  - [11.2 Exactly-once requires careful design](#112-exactly-once-requires-careful-design)
+  - [11.3 Do not mix transactional and non-transactional consumers carelessly](#113-do-not-mix-transactional-and-non-transactional-consumers-carelessly)
+  - [11.4 Plan for duplicate messages](#114-plan-for-duplicate-messages)
+
+- [12. Spring Kafka Listener Configuration Example](#12-spring-kafka-listener-configuration-example)
+
+- [13. Topic Creation Example](#13-topic-creation-example)
+
+- [14. Security Best Practices](#14-security-best-practices)
+  - [14.1 Use TLS for transport encryption](#141-use-tls-for-transport-encryption)
+  - [14.2 Use SASL for authentication](#142-use-sasl-for-authentication)
+  - [14.3 Use ACLs for authorization](#143-use-acls-for-authorization)
+  - [14.4 Keep secrets out of code](#144-keep-secrets-out-of-code)
+  - [14.5 Avoid logging sensitive payloads](#145-avoid-logging-sensitive-payloads)
+
+- [15. Observability Best Practices](#15-observability-best-practices)
+  - [15.1 Monitor consumer lag](#151-monitor-consumer-lag)
+  - [15.2 Monitor producer health](#152-monitor-producer-health)
+  - [15.3 Monitor consumer health](#153-monitor-consumer-health)
+  - [15.4 Use Micrometer and Spring Boot Actuator](#154-use-micrometer-and-spring-boot-actuator)
+  - [15.5 Propagate correlation IDs](#155-propagate-correlation-ids)
+
+- [16. Testing Best Practices](#16-testing-best-practices)
+  - [16.1 Unit test business logic separately](#161-unit-test-business-logic-separately)
+  - [16.2 Use integration tests for Kafka flow](#162-use-integration-tests-for-kafka-flow)
+  - [16.3 Test failure paths](#163-test-failure-paths)
+  - [16.4 Test idempotency](#164-test-idempotency)
+
+- [17. Deployment and Operations Best Practices](#17-deployment-and-operations-best-practices)
+  - [17.1 Use graceful shutdown](#171-use-graceful-shutdown)
+  - [17.2 Avoid long-running processing between polls](#172-avoid-long-running-processing-between-polls)
+  - [17.3 Replay should be safe](#173-replay-should-be-safe)
+  - [17.4 Monitor dead-letter topics](#174-monitor-dead-letter-topics)
+  - [17.5 Control topic sprawl](#175-control-topic-sprawl)
+
+- [18. Anti-Patterns](#18-anti-patterns)
+
+- [19. Production Readiness Checklist](#19-production-readiness-checklist)
+  - [19.1 Producer](#191-producer)
+  - [19.2 Consumer](#192-consumer)
+  - [19.3 Error Handling](#193-error-handling)
+  - [19.4 Schema and Contracts](#194-schema-and-contracts)
+  - [19.5 Security](#195-security)
+  - [19.6 Observability](#196-observability)
+
+- [20. Architect Decision Guidance](#20-architect-decision-guidance)
+
+- [21. Recommended Ownership Model](#21-recommended-ownership-model)
+
+- [22. Change Log](#22-change-log)
+
+---
+
+## Quick Reference Index
+
+| Topic | Reference |
+|---|---|
+| Event contract principles | [3. Core Architecture Principles](#3-core-architecture-principles) |
+| Delivery semantics | [3.2 Use explicit delivery semantics](#32-use-explicit-delivery-semantics) |
+| Failure-aware design | [3.3 Design for failure](#33-design-for-failure) |
+| Topic naming | [4.1 Use clear topic naming](#41-use-clear-topic-naming) |
+| Partition strategy | [4.2 Decide partition strategy intentionally](#42-decide-partition-strategy-intentionally) |
+| Replication and durability | [4.4 Use replication for durability](#44-use-replication-for-durability) |
+| Retention policy | [4.5 Define retention policy intentionally](#45-define-retention-policy-intentionally) |
+| Compacted topics | [4.6 Use log compaction for state topics](#46-use-log-compaction-for-state-topics) |
+| Message size | [5.1 Keep messages small](#51-keep-messages-small) |
+| Message keys | [5.2 Use stable message keys](#52-use-stable-message-keys) |
+| Message headers | [5.3 Include useful headers](#53-include-useful-headers) |
+| Event versioning | [5.4 Version events](#54-version-events) |
+| Spring Kafka configuration | [6. Spring Boot Kafka Configuration Best Practices](#6-spring-boot-kafka-configuration-best-practices) |
+| Disable auto-commit | [6.3 Avoid auto-commit for business-critical consumers](#63-avoid-auto-commit-for-business-critical-consumers) |
+| Manual acknowledgment | [6.4 Use manual immediate acknowledgment for clarity](#64-use-manual-immediate-acknowledgment-for-clarity) |
+| KafkaTemplate usage | [7.1 Use KafkaTemplate for production code](#71-use-kafkatemplate-for-production-code) |
+| Producer key strategy | [7.2 Always use a message key when ordering matters](#72-always-use-a-message-key-when-ordering-matters) |
+| Producer failure handling | [7.3 Handle send completion asynchronously](#73-handle-send-completion-asynchronously) |
+| Outbox pattern | [7.7 Use the outbox pattern for database plus Kafka consistency](#77-use-the-outbox-pattern-for-database-plus-kafka-consistency) |
+| Consumer groups | [8.1 Use consumer groups intentionally](#81-use-consumer-groups-intentionally) |
+| Idempotent consumers | [8.2 Make consumers idempotent](#82-make-consumers-idempotent) |
+| Offset commit strategy | [8.3 Commit offsets after successful processing](#83-commit-offsets-after-successful-processing) |
+| Listener performance | [8.4 Keep listener processing fast](#84-keep-listener-processing-fast) |
+| Consumer concurrency | [8.5 Match concurrency to partitions](#85-match-concurrency-to-partitions) |
+| Batch consumption | [8.6 Use batch listeners carefully](#86-use-batch-listeners-carefully) |
+| Rebalance handling | [8.7 Handle rebalancing safely](#87-handle-rebalancing-safely) |
+| Retry strategy | [9. Error Handling and Retry Strategy](#9-error-handling-and-retry-strategy) |
+| Dead-letter topic | [9.2 Use a dead-letter topic](#92-use-a-dead-letter-topic) |
+| Error handler configuration | [9.3 Use Spring Kafka CommonErrorHandler](#93-use-spring-kafka-commonerrorhandler) |
+| Non-blocking retries | [9.4 Consider non-blocking retry topics](#94-consider-non-blocking-retry-topics) |
+| Deserialization handling | [10. Deserialization and Schema Handling](#10-deserialization-and-schema-handling) |
+| Schema registry | [10.3 Use schema registry for strong contracts](#103-use-schema-registry-for-strong-contracts) |
+| At-least-once delivery | [11.1 At-least-once is usually the practical default](#111-at-least-once-is-usually-the-practical-default) |
+| Exactly-once processing | [11.2 Exactly-once requires careful design](#112-exactly-once-requires-careful-design) |
+| Duplicate message handling | [11.4 Plan for duplicate messages](#114-plan-for-duplicate-messages) |
+| Listener factory example | [12. Spring Kafka Listener Configuration Example](#12-spring-kafka-listener-configuration-example) |
+| Topic creation example | [13. Topic Creation Example](#13-topic-creation-example) |
+| Kafka security | [14. Security Best Practices](#14-security-best-practices) |
+| TLS encryption | [14.1 Use TLS for transport encryption](#141-use-tls-for-transport-encryption) |
+| SASL authentication | [14.2 Use SASL for authentication](#142-use-sasl-for-authentication) |
+| ACL authorization | [14.3 Use ACLs for authorization](#143-use-acls-for-authorization) |
+| Consumer lag monitoring | [15.1 Monitor consumer lag](#151-monitor-consumer-lag) |
+| Producer monitoring | [15.2 Monitor producer health](#152-monitor-producer-health) |
+| Consumer monitoring | [15.3 Monitor consumer health](#153-monitor-consumer-health) |
+| Micrometer and Actuator | [15.4 Use Micrometer and Spring Boot Actuator](#154-use-micrometer-and-spring-boot-actuator) |
+| Correlation ID propagation | [15.5 Propagate correlation IDs](#155-propagate-correlation-ids) |
+| Kafka testing strategy | [16. Testing Best Practices](#16-testing-best-practices) |
+| Failure path testing | [16.3 Test failure paths](#163-test-failure-paths) |
+| Idempotency testing | [16.4 Test idempotency](#164-test-idempotency) |
+| Graceful shutdown | [17.1 Use graceful shutdown](#171-use-graceful-shutdown) |
+| Poll interval safety | [17.2 Avoid long-running processing between polls](#172-avoid-long-running-processing-between-polls) |
+| Event replay safety | [17.3 Replay should be safe](#173-replay-should-be-safe) |
+| DLT monitoring | [17.4 Monitor dead-letter topics](#174-monitor-dead-letter-topics) |
+| Topic governance | [17.5 Control topic sprawl](#175-control-topic-sprawl) |
+| Common mistakes | [18. Anti-Patterns](#18-anti-patterns) |
+| Production checklist | [19. Production Readiness Checklist](#19-production-readiness-checklist) |
+| Architecture decisions | [20. Architect Decision Guidance](#20-architect-decision-guidance) |
+| Ownership model | [21. Recommended Ownership Model](#21-recommended-ownership-model) |
+| Document history | [22. Change Log](#22-change-log) |
 ---
 id: kafka-spring-boot-best-practices
 title: Kafka Best Practices for Spring Boot
