@@ -1,6 +1,20 @@
 
 # API
 [API Gateway Architecture & Request Lifecycle](https://github.com/ealvarerp/apigateway/wiki/API-Gateway-Architecture-&-Request-Lifecycle)
+[2. ‐ API‐First](https://github.com/ealvarerp/apigateway/wiki/2.-%E2%80%90-API%E2%80%90First)
+[3.‐ Endpoint sample for standard CRUD](https://github.com/ealvarerp/apigateway/wiki/3.%E2%80%90-Endpoint-sample-for-standard-CRUD)
+[4. ‐ Complete with error responses and OAuth2 (RBAC))](https://github.com/ealvarerp/apigateway/wiki/4.-%E2%80%90-Complete-with-error-responses-and-OAuth2--(RBAC)))
+[5 . error responses and JWT security configuration.](https://github.com/ealvarerp/apigateway/wiki/5-.-error-responses-and-JWT-security-configuration.)
+[6.‐ Error schemas (400, 404, 500) integrated into the CRUD endpoints](https://github.com/ealvarerp/apigateway/wiki/6.%E2%80%90-Error-schemas-(400,-404,-500)-integrated-into-the-CRUD-endpoints)
+[7. ‐Swagger OpenAPI](https://github.com/ealvarerp/apigateway/wiki/7.-%E2%80%90Swagger---OpenAPI)
+[8. ‐ Sspring boot](https://github.com/ealvarerp/apigateway/wiki/8.-%E2%80%90-Sspring-boot)
+[9.‐ Docker Compose](https://github.com/ealvarerp/apigateway/wiki/9.%E2%80%90-Docker-Compose)
+[10.‐ Automated Controller Testing with MockMvc & Spring Security](https://github.com/ealvarerp/apigateway/wiki/10.%E2%80%90--Automated-Controller-Testing-with-MockMvc-&-Spring-Security)
+[Backstage Software Template:](https://github.com/ealvarerp/apigateway/wiki/Backstage-Software-Template:)
+[Contract First](https://github.com/ealvarerp/apigateway/wiki/Contract-First)
+
+
+
 # KONG 
 
 # MICROSERVICES 
