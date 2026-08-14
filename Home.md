@@ -14,9 +14,6 @@
 [Contract First](https://github.com/ealvarerp/apigateway/wiki/Contract-First)
 
 
-
-# KONG 
-
 # MICROSERVICES 
 - Patterns [ms ‐ Microservices Patterns](https://github.com/ealvarerp/apigateway/wiki/ms-%E2%80%90-Microservices-Patterns)
 - Framework [ms ‐ Governance Framework](https://github.com/ealvarerp/apigateway/wiki/ms-%E2%80%90-Governance-Framework)
@@ -28,3 +25,6 @@
 
 # Code Reviews y Engineering Best Practices
 - [sa ‐ code‐reviews‐and‐engineering‐best‐practices](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-code%E2%80%90reviews%E2%80%90and%E2%80%90engineering%E2%80%90best%E2%80%90practices)
+
+# dockers kubernets
+[sa ‐ dockers kubernets](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-dockers-kubernets)
