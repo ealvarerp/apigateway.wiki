@@ -201,3 +201,7 @@ Recommended format:
 
 ```text
 [TICKET-ID] Short summary of the change
+[PAY-123] Add idempotency key to payment creation API
+[SEC-456] Remove secret from application logs
+[INFRA-789] Add timeout and retry policy to order service client
+```
