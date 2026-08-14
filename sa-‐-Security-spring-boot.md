@@ -1,3 +1,201 @@
+# Spring Boot Security Best Practices - Index
+
+## Table of Contents
+
+- [1. Purpose](#1-purpose)
+- [2. Scope](#2-scope)
+
+- [3. Core Security Principles](#3-core-security-principles)
+  - [3.1 Deny by default](#31-deny-by-default)
+  - [3.2 Use layered security](#32-use-layered-security)
+  - [3.3 Keep security configuration explicit](#33-keep-security-configuration-explicit)
+  - [3.4 Minimize attack surface](#34-minimize-attack-surface)
+
+- [4. Dependency Management](#4-dependency-management)
+  - [4.1 Use supported Spring Boot versions](#41-use-supported-spring-boot-versions)
+  - [4.2 Use Spring Boot managed dependencies](#42-use-spring-boot-managed-dependencies)
+  - [4.3 Include only required security dependencies](#43-include-only-required-security-dependencies)
+  - [4.4 Scan dependencies continuously](#44-scan-dependencies-continuously)
+
+- [5. Spring Security Configuration Best Practices](#5-spring-security-configuration-best-practices)
+  - [5.1 Use SecurityFilterChain beans](#51-use-securityfilterchain-beans)
+  - [5.2 Use method security for business authorization](#52-use-method-security-for-business-authorization)
+  - [5.3 Avoid hardcoded roles and permissions](#53-avoid-hardcoded-roles-and-permissions)
+
+- [6. Authentication Best Practices](#6-authentication-best-practices)
+  - [6.1 Prefer standards-based authentication](#61-prefer-standards-based-authentication)
+  - [6.2 Use strong password encoding](#62-use-strong-password-encoding)
+  - [6.3 Use multi-factor authentication for sensitive access](#63-use-multi-factor-authentication-for-sensitive-access)
+  - [6.4 Protect against brute-force attacks](#64-protect-against-brute-force-attacks)
+  - [6.5 Use short-lived access tokens](#65-use-short-lived-access-tokens)
+
+- [7. OAuth2 and JWT Best Practices](#7-oauth2-and-jwt-best-practices)
+  - [7.1 Validate JWT signatures and claims](#71-validate-jwt-signatures-and-claims)
+  - [7.2 Do not trust unverified JWT claims](#72-do-not-trust-unverified-jwt-claims)
+  - [7.3 Map scopes or roles explicitly](#73-map-scopes-or-roles-explicitly)
+  - [7.4 Use audience restriction](#74-use-audience-restriction)
+  - [7.5 Avoid storing sensitive data in JWTs](#75-avoid-storing-sensitive-data-in-jwts)
+
+- [8. API Security Best Practices](#8-api-security-best-practices)
+  - [8.1 Require HTTPS](#81-require-https)
+  - [8.2 Validate all input](#82-validate-all-input)
+  - [8.3 Return safe error responses](#83-return-safe-error-responses)
+  - [8.4 Use explicit CORS policies](#84-use-explicit-cors-policies)
+  - [8.5 Use idempotency for unsafe operations](#85-use-idempotency-for-unsafe-operations)
+  - [8.6 Apply rate limiting](#86-apply-rate-limiting)
+
+- [9. CSRF Protection](#9-csrf-protection)
+  - [9.1 Enable CSRF for browser session applications](#91-enable-csrf-for-browser-session-applications)
+  - [9.2 Disable CSRF only for stateless APIs](#92-disable-csrf-only-for-stateless-apis)
+
+- [10. Session and Cookie Security](#10-session-and-cookie-security)
+  - [10.1 Use secure cookies](#101-use-secure-cookies)
+  - [10.2 Use short session timeouts](#102-use-short-session-timeouts)
+  - [10.3 Protect session fixation](#103-protect-session-fixation)
+  - [10.4 Avoid storing sensitive objects in session](#104-avoid-storing-sensitive-objects-in-session)
+
+- [11. Security Headers](#11-security-headers)
+
+- [12. Secrets and Configuration Security](#12-secrets-and-configuration-security)
+  - [12.1 Do not store secrets in code](#121-do-not-store-secrets-in-code)
+  - [12.2 Externalize secrets](#122-externalize-secrets)
+  - [12.3 Separate configuration from secrets](#123-separate-configuration-from-secrets)
+  - [12.4 Avoid logging secrets](#124-avoid-logging-secrets)
+
+- [13. Database Security](#13-database-security)
+  - [13.1 Use parameterized queries](#131-use-parameterized-queries)
+  - [13.2 Apply least-privilege database users](#132-apply-least-privilege-database-users)
+  - [13.3 Encrypt sensitive data at rest](#133-encrypt-sensitive-data-at-rest)
+  - [13.4 Protect sensitive columns](#134-protect-sensitive-columns)
+
+- [14. Input Handling and Injection Prevention](#14-input-handling-and-injection-prevention)
+  - [14.1 Prevent SQL injection](#141-prevent-sql-injection)
+  - [14.2 Prevent XSS](#142-prevent-xss)
+  - [14.3 Prevent path traversal](#143-prevent-path-traversal)
+  - [14.4 Prevent SSRF](#144-prevent-ssrf)
+  - [14.5 Harden Jackson deserialization](#145-harden-jackson-deserialization)
+
+- [15. File Upload Security](#15-file-upload-security)
+
+- [16. Actuator Security](#16-actuator-security)
+  - [16.1 Expose only required endpoints](#161-expose-only-required-endpoints)
+  - [16.2 Protect sensitive endpoints](#162-protect-sensitive-endpoints)
+  - [16.3 Use a separate management port when possible](#163-use-a-separate-management-port-when-possible)
+  - [16.4 Control health details](#164-control-health-details)
+
+- [17. Logging, Auditing, and Monitoring](#17-logging-auditing-and-monitoring)
+  - [17.1 Log security-relevant events](#171-log-security-relevant-events)
+  - [17.2 Do not log secrets](#172-do-not-log-secrets)
+  - [17.3 Use correlation IDs](#173-use-correlation-ids)
+  - [17.4 Alert on abnormal security patterns](#174-alert-on-abnormal-security-patterns)
+
+- [18. Secure Communication](#18-secure-communication)
+  - [18.1 Use TLS everywhere](#181-use-tls-everywhere)
+  - [18.2 Disable weak protocols](#182-disable-weak-protocols)
+  - [18.3 Validate certificates](#183-validate-certificates)
+
+- [19. Authorization and Privilege Management](#19-authorization-and-privilege-management)
+  - [19.1 Use least privilege](#191-use-least-privilege)
+  - [19.2 Separate duties](#192-separate-duties)
+  - [19.3 Avoid super-admin endpoints](#193-avoid-super-admin-endpoints)
+  - [19.4 Protect tenant isolation](#194-protect-tenant-isolation)
+
+- [20. Secure Coding Practices](#20-secure-coding-practices)
+  - [20.1 Keep controllers thin](#201-keep-controllers-thin)
+  - [20.2 Use DTOs for API contracts](#202-use-dtos-for-api-contracts)
+  - [20.3 Avoid dangerous reflection or expression evaluation](#203-avoid-dangerous-reflection-or-expression-evaluation)
+  - [20.4 Avoid command injection](#204-avoid-command-injection)
+
+- [21. Security Testing](#21-security-testing)
+  - [21.1 Unit test authorization rules](#211-unit-test-authorization-rules)
+  - [21.2 Use Spring Security Test](#212-use-spring-security-test)
+  - [21.3 Test CSRF when enabled](#213-test-csrf-when-enabled)
+  - [21.4 Include negative security tests](#214-include-negative-security-tests)
+
+- [22. Production Hardening Checklist](#22-production-hardening-checklist)
+  - [22.1 Authentication](#221-authentication)
+  - [22.2 Authorization](#222-authorization)
+  - [22.3 API Security](#223-api-security)
+  - [22.4 Secrets](#224-secrets)
+  - [22.5 Dependencies](#225-dependencies)
+  - [22.6 Observability](#226-observability)
+
+- [23. Anti-Patterns](#23-anti-patterns)
+
+- [24. Architect Decision Guidance](#24-architect-decision-guidance)
+
+- [25. Change Log](#25-change-log)
+
+---
+
+## Quick Reference Index
+
+| Topic | Reference |
+|---|---|
+| Security principles | [3. Core Security Principles](#3-core-security-principles) |
+| Deny by default | [3.1 Deny by default](#31-deny-by-default) |
+| Layered security | [3.2 Use layered security](#32-use-layered-security) |
+| Explicit security configuration | [3.3 Keep security configuration explicit](#33-keep-security-configuration-explicit) |
+| Attack surface reduction | [3.4 Minimize attack surface](#34-minimize-attack-surface) |
+| Dependency updates | [4.1 Use supported Spring Boot versions](#41-use-supported-spring-boot-versions) |
+| Managed dependencies | [4.2 Use Spring Boot managed dependencies](#42-use-spring-boot-managed-dependencies) |
+| Security dependencies | [4.3 Include only required security dependencies](#43-include-only-required-security-dependencies) |
+| Dependency scanning | [4.4 Scan dependencies continuously](#44-scan-dependencies-continuously) |
+| SecurityFilterChain configuration | [5.1 Use SecurityFilterChain beans](#51-use-securityfilterchain-beans) |
+| Method security | [5.2 Use method security for business authorization](#52-use-method-security-for-business-authorization) |
+| Permission modeling | [5.3 Avoid hardcoded roles and permissions](#53-avoid-hardcoded-roles-and-permissions) |
+| Authentication standards | [6.1 Prefer standards-based authentication](#61-prefer-standards-based-authentication) |
+| Password encoding | [6.2 Use strong password encoding](#62-use-strong-password-encoding) |
+| Multi-factor authentication | [6.3 Use multi-factor authentication for sensitive access](#63-use-multi-factor-authentication-for-sensitive-access) |
+| Brute-force protection | [6.4 Protect against brute-force attacks](#64-protect-against-brute-force-attacks) |
+| Short-lived tokens | [6.5 Use short-lived access tokens](#65-use-short-lived-access-tokens) |
+| JWT validation | [7.1 Validate JWT signatures and claims](#71-validate-jwt-signatures-and-claims) |
+| JWT claim trust | [7.2 Do not trust unverified JWT claims](#72-do-not-trust-unverified-jwt-claims) |
+| Scope mapping | [7.3 Map scopes or roles explicitly](#73-map-scopes-or-roles-explicitly) |
+| Audience restriction | [7.4 Use audience restriction](#74-use-audience-restriction) |
+| JWT sensitive data | [7.5 Avoid storing sensitive data in JWTs](#75-avoid-storing-sensitive-data-in-jwts) |
+| HTTPS requirement | [8.1 Require HTTPS](#81-require-https) |
+| Input validation | [8.2 Validate all input](#82-validate-all-input) |
+| Safe error handling | [8.3 Return safe error responses](#83-return-safe-error-responses) |
+| CORS configuration | [8.4 Use explicit CORS policies](#84-use-explicit-cors-policies) |
+| Idempotency | [8.5 Use idempotency for unsafe operations](#85-use-idempotency-for-unsafe-operations) |
+| Rate limiting | [8.6 Apply rate limiting](#86-apply-rate-limiting) |
+| CSRF policy | [9. CSRF Protection](#9-csrf-protection) |
+| Session cookie security | [10.1 Use secure cookies](#101-use-secure-cookies) |
+| Session timeout | [10.2 Use short session timeouts](#102-use-short-session-timeouts) |
+| Session fixation protection | [10.3 Protect session fixation](#103-protect-session-fixation) |
+| Security headers | [11. Security Headers](#11-security-headers) |
+| Secret externalization | [12.2 Externalize secrets](#122-externalize-secrets) |
+| Secret logging prevention | [12.4 Avoid logging secrets](#124-avoid-logging-secrets) |
+| SQL injection prevention | [13.1 Use parameterized queries](#131-use-parameterized-queries) |
+| Database least privilege | [13.2 Apply least-privilege database users](#132-apply-least-privilege-database-users) |
+| Encryption at rest | [13.3 Encrypt sensitive data at rest](#133-encrypt-sensitive-data-at-rest) |
+| XSS prevention | [14.2 Prevent XSS](#142-prevent-xss) |
+| Path traversal prevention | [14.3 Prevent path traversal](#143-prevent-path-traversal) |
+| SSRF prevention | [14.4 Prevent SSRF](#144-prevent-ssrf) |
+| Jackson hardening | [14.5 Harden Jackson deserialization](#145-harden-jackson-deserialization) |
+| File upload security | [15. File Upload Security](#15-file-upload-security) |
+| Actuator exposure | [16.1 Expose only required endpoints](#161-expose-only-required-endpoints) |
+| Actuator protection | [16.2 Protect sensitive endpoints](#162-protect-sensitive-endpoints) |
+| Management port isolation | [16.3 Use a separate management port when possible](#163-use-a-separate-management-port-when-possible) |
+| Security logging | [17.1 Log security-relevant events](#171-log-security-relevant-events) |
+| Secret-safe logging | [17.2 Do not log secrets](#172-do-not-log-secrets) |
+| Correlation IDs | [17.3 Use correlation IDs](#173-use-correlation-ids) |
+| Security alerting | [17.4 Alert on abnormal security patterns](#174-alert-on-abnormal-security-patterns) |
+| TLS usage | [18.1 Use TLS everywhere](#181-use-tls-everywhere) |
+| Weak protocol removal | [18.2 Disable weak protocols](#182-disable-weak-protocols) |
+| Certificate validation | [18.3 Validate certificates](#183-validate-certificates) |
+| Least privilege | [19.1 Use least privilege](#191-use-least-privilege) |
+| Tenant isolation | [19.4 Protect tenant isolation](#194-protect-tenant-isolation) |
+| DTO usage | [20.2 Use DTOs for API contracts](#202-use-dtos-for-api-contracts) |
+| Command injection prevention | [20.4 Avoid command injection](#204-avoid-command-injection) |
+| Security tests | [21. Security Testing](#21-security-testing) |
+| CSRF testing | [21.3 Test CSRF when enabled](#213-test-csrf-when-enabled) |
+| Negative security tests | [21.4 Include negative security tests](#214-include-negative-security-tests) |
+| Production checklist | [22. Production Hardening Checklist](#22-production-hardening-checklist) |
+| Anti-patterns | [23. Anti-Patterns](#23-anti-patterns) |
+| Architecture decisions | [24. Architect Decision Guidance](#24-architect-decision-guidance) |
+| Document history | [25. Change Log](#25-change-log) |
 ---
 id: spring-boot-security-best-practices
 title: Spring Boot Security Best Practices
