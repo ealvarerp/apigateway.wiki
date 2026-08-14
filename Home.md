@@ -11,3 +11,5 @@
 
 # Kong API
 - Kong (https://github.com/ealvarerp/apigateway/wiki/Kong-API)
+
+# Code Reviews y Engineering Best Practices
