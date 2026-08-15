@@ -1,6 +1,42 @@
 # Kafka Best Practices - Summary
 
-## 1. Executive Summary
+## Table of Contents
+
+- [1. Executive Summary](#1-executive-summary)
+- [2. Basic Kafka Flow](#2-basic-kafka-flow)
+- [3. Topic Design](#3-topic-design)
+- [4. Producer Best Practices](#4-producer-best-practices)
+- [5. Consumer Best Practices](#5-consumer-best-practices)
+- [6. Message Key Strategy](#6-message-key-strategy)
+- [7. Error Handling and Dead-Letter Topic](#7-error-handling-and-dead-letter-topic)
+- [8. Delivery Semantics](#8-delivery-semantics)
+- [9. Idempotency Pattern](#9-idempotency-pattern)
+- [10. Spring Boot Kafka Summary](#10-spring-boot-kafka-summary)
+- [11. Security Summary](#11-security-summary)
+- [12. Observability Summary](#12-observability-summary)
+- [13. Production Checklist](#13-production-checklist)
+- [14. Key Takeaways](#14-key-takeaways)
+
+---
+
+## Quick Reference Index
+
+| Topic | Reference |
+|---|---|
+| Kafka overview | [1. Executive Summary](#1-executive-summary) |
+| Producer-topic-consumer flow | [2. Basic Kafka Flow](#2-basic-kafka-flow) |
+| Topic naming and partitioning | [3. Topic Design](#3-topic-design) |
+| Producer settings and reliability | [4. Producer Best Practices](#4-producer-best-practices) |
+| Consumer offset and processing rules | [5. Consumer Best Practices](#5-consumer-best-practices) |
+| Message key and ordering strategy | [6. Message Key Strategy](#6-message-key-strategy) |
+| Retry and dead-letter handling | [7. Error Handling and Dead-Letter Topic](#7-error-handling-and-dead-letter-topic) |
+| At-least-once and exactly-once | [8. Delivery Semantics](#8-delivery-semantics) |
+| Duplicate-safe processing | [9. Idempotency Pattern](#9-idempotency-pattern) |
+| Spring Kafka integration | [10. Spring Boot Kafka Summary](#10-spring-boot-kafka-summary) |
+| TLS, SASL, and ACLs | [11. Security Summary](#11-security-summary) |
+| Consumer lag and monitoring | [12. Observability Summary](#12-observability-summary) |
+| Go-live checklist | [13. Production Checklist](#13-production-checklist) |
+| Final best-practice rules | [14. Key Takeaways](#14-key-takeaways) |
 
 Kafka should be treated as a distributed event platform, not just a simple queue.
 
