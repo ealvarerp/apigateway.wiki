@@ -1,8 +1,5 @@
 # Spring Boot Security Best Practices - Summary
 
-
-# Spring Boot Security Best Practices - Summary Index
-
 ## Table of Contents
 
 - [1. Executive Summary](#1-executive-summary)
