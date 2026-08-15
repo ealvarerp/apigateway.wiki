@@ -4,7 +4,7 @@ This technical specification details how APIs are structurally implemented at th
 
 ---
 
-## 🎨 1. Structural Block Diagram
+##  1. Structural Block Diagram
 
 The API Gateway acts as an intelligent perimeter shield. It abstracts the underlying backend complexity and provides clients with a unified, single domain interface.
 
@@ -49,7 +49,7 @@ graph TD
 
 ---
 
-## 🔄 2. API Request-Response Lifecycle Flow
+##  2. API Request-Response Lifecycle Flow
 
 This sequence chart captures the exact path translation, security verification, telemetry injection, and fault isolation mechanisms that occur during a single API call execution.
 
@@ -92,8 +92,7 @@ sequenceDiagram
 ```
 
 ---
-
-## 📋 3. Critical Gateway Architectural Policies
+##  3. Critical Gateway Architectural Policies
 
 To ensure operational stability when exposing backend APIs through the gateway, three non-functional layers must be declared directly within the routing configurations:
 
