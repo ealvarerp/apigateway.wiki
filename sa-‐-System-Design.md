@@ -1,3 +1,304 @@
+# System Design and Software Architecture Best Practices - Index
+
+## Table of Contents
+
+- [1. Purpose](#1-purpose)
+- [2. Scope](#2-scope)
+
+- [3. Core Architecture Principles](#3-core-architecture-principles)
+  - [3.1 Architecture must serve the business](#31-architecture-must-serve-the-business)
+  - [3.2 Prefer simplicity](#32-prefer-simplicity)
+  - [3.3 Design for change](#33-design-for-change)
+  - [3.4 Optimize for maintainability](#34-optimize-for-maintainability)
+  - [3.5 Make coupling and cohesion explicit](#35-make-coupling-and-cohesion-explicit)
+  - [3.6 Design for failure](#36-design-for-failure)
+  - [3.7 Make security part of the architecture](#37-make-security-part-of-the-architecture)
+  - [3.8 Design for observability](#38-design-for-observability)
+  - [3.9 Use evidence-based architecture](#39-use-evidence-based-architecture)
+
+- [4. Architecture Decision Process](#4-architecture-decision-process)
+  - [4.1 Define the problem clearly](#41-define-the-problem-clearly)
+  - [4.2 Identify architectural drivers](#42-identify-architectural-drivers)
+  - [4.3 Evaluate options](#43-evaluate-options)
+  - [4.4 Record decisions using ADRs](#44-record-decisions-using-adrs)
+  - [4.5 ADR Template](#45-adr-template)
+  - [4.6 Review decisions periodically](#46-review-decisions-periodically)
+
+- [5. Requirements and Architectural Drivers](#5-requirements-and-architectural-drivers)
+  - [5.1 Functional requirements](#51-functional-requirements)
+  - [5.2 Non-functional requirements](#52-non-functional-requirements)
+  - [5.3 Define measurable quality attribute scenarios](#53-define-measurable-quality-attribute-scenarios)
+  - [5.4 Prioritize conflicting requirements](#54-prioritize-conflicting-requirements)
+
+- [6. System Design Process](#6-system-design-process)
+  - [6.1 Start with system context](#61-start-with-system-context)
+  - [6.2 Define containers and services](#62-define-containers-and-services)
+  - [6.3 Define component boundaries](#63-define-component-boundaries)
+  - [6.4 Define data flows](#64-define-data-flows)
+  - [6.5 Define failure scenarios](#65-define-failure-scenarios)
+  - [6.6 Define operational scenarios](#66-define-operational-scenarios)
+
+- [7. Architecture Styles and Patterns](#7-architecture-styles-and-patterns)
+  - [7.1 Monolithic Architecture](#71-monolithic-architecture)
+  - [7.2 Modular Monolith](#72-modular-monolith)
+  - [7.3 Microservices](#73-microservices)
+  - [7.4 Event-Driven Architecture](#74-event-driven-architecture)
+  - [7.5 Serverless Architecture](#75-serverless-architecture)
+  - [7.6 Layered Architecture](#76-layered-architecture)
+  - [7.7 Hexagonal Architecture / Ports and Adapters](#77-hexagonal-architecture-ports-and-adapters)
+  - [7.8 CQRS](#78-cqrs)
+  - [7.9 Event Sourcing](#79-event-sourcing)
+
+- [8. Domain-Driven Design](#8-domain-driven-design)
+  - [8.1 Use bounded contexts](#81-use-bounded-contexts)
+  - [8.2 Use ubiquitous language](#82-use-ubiquitous-language)
+  - [8.3 Model aggregates intentionally](#83-model-aggregates-intentionally)
+  - [8.4 Use domain events](#84-use-domain-events)
+  - [8.5 Use anti-corruption layers](#85-use-anti-corruption-layers)
+
+- [9. API Design Best Practices](#9-api-design-best-practices)
+  - [9.1 Choose the right API style](#91-choose-the-right-api-style)
+  - [9.2 Design explicit contracts](#92-design-explicit-contracts)
+  - [9.3 Use versioning carefully](#93-use-versioning-carefully)
+  - [9.4 Design safe and idempotent APIs](#94-design-safe-and-idempotent-apis)
+  - [9.5 Use consistent error contracts](#95-use-consistent-error-contracts)
+  - [9.6 Use pagination for collections](#96-use-pagination-for-collections)
+  - [9.7 Protect APIs](#97-protect-apis)
+
+- [10. Data Architecture Best Practices](#10-data-architecture-best-practices)
+  - [10.1 Choose the right data model](#101-choose-the-right-data-model)
+  - [10.2 Normalize and denormalize intentionally](#102-normalize-and-denormalize-intentionally)
+  - [10.3 Define ownership of data](#103-define-ownership-of-data)
+  - [10.4 Avoid shared databases between services](#104-avoid-shared-databases-between-services)
+  - [10.5 Design for schema evolution](#105-design-for-schema-evolution)
+  - [10.6 Use caching carefully](#106-use-caching-carefully)
+  - [10.7 Define consistency requirements](#107-define-consistency-requirements)
+
+- [11. Integration and Messaging Best Practices](#11-integration-and-messaging-best-practices)
+  - [11.1 Choose synchronous or asynchronous communication intentionally](#111-choose-synchronous-or-asynchronous-communication-intentionally)
+  - [11.2 Make message consumers idempotent](#112-make-message-consumers-idempotent)
+  - [11.3 Use dead-letter queues](#113-use-dead-letter-queues)
+  - [11.4 Use the outbox pattern](#114-use-the-outbox-pattern)
+  - [11.5 Use sagas for distributed workflows](#115-use-sagas-for-distributed-workflows)
+  - [11.6 Avoid chatty integration](#116-avoid-chatty-integration)
+
+- [12. Scalability and Performance Best Practices](#12-scalability-and-performance-best-practices)
+  - [12.1 Define performance targets](#121-define-performance-targets)
+  - [12.2 Design stateless services where possible](#122-design-stateless-services-where-possible)
+  - [12.3 Partition work](#123-partition-work)
+  - [12.4 Use caching strategically](#124-use-caching-strategically)
+  - [12.5 Use backpressure](#125-use-backpressure)
+  - [12.6 Test performance early](#126-test-performance-early)
+
+- [13. Reliability and Resilience Best Practices](#13-reliability-and-resilience-best-practices)
+  - [13.1 Define SLIs, SLOs, and SLAs](#131-define-slis-slos-and-slas)
+  - [13.2 Design redundancy](#132-design-redundancy)
+  - [13.3 Use timeouts everywhere](#133-use-timeouts-everywhere)
+  - [13.4 Use retries safely](#134-use-retries-safely)
+  - [13.5 Use circuit breakers](#135-use-circuit-breakers)
+  - [13.6 Use graceful degradation](#136-use-graceful-degradation)
+  - [13.7 Define disaster recovery](#137-define-disaster-recovery)
+
+- [14. Security and Compliance Best Practices](#14-security-and-compliance-best-practices)
+  - [14.1 Apply least privilege](#141-apply-least-privilege)
+  - [14.2 Use strong authentication](#142-use-strong-authentication)
+  - [14.3 Use explicit authorization](#143-use-explicit-authorization)
+  - [14.4 Encrypt data in transit and at rest](#144-encrypt-data-in-transit-and-at-rest)
+  - [14.5 Manage secrets properly](#145-manage-secrets-properly)
+  - [14.6 Model threats](#146-model-threats)
+
+- [15. Observability Best Practices](#15-observability-best-practices)
+  - [15.1 Use logs, metrics, and traces together](#151-use-logs-metrics-and-traces-together)
+  - [15.2 Define golden signals](#152-define-golden-signals)
+  - [15.3 Make alerts actionable](#153-make-alerts-actionable)
+  - [15.4 Include business observability](#154-include-business-observability)
+  - [15.5 Use correlation IDs](#155-use-correlation-ids)
+
+- [16. Delivery and Evolution Best Practices](#16-delivery-and-evolution-best-practices)
+  - [16.1 Prefer incremental delivery](#161-prefer-incremental-delivery)
+  - [16.2 Use trunk-based development](#162-use-trunk-based-development)
+  - [16.3 Use feature flags](#163-use-feature-flags)
+  - [16.4 Manage technical debt consciously](#164-manage-technical-debt-consciously)
+  - [16.5 Design for deprecation](#165-design-for-deprecation)
+
+- [17. Testing Strategy Best Practices](#17-testing-strategy-best-practices)
+  - [17.1 Use a balanced test pyramid](#171-use-a-balanced-test-pyramid)
+  - [17.2 Test architectural boundaries](#172-test-architectural-boundaries)
+  - [17.3 Use contract testing](#173-use-contract-testing)
+  - [17.4 Test failure scenarios](#174-test-failure-scenarios)
+  - [17.5 Test migrations and data changes](#175-test-migrations-and-data-changes)
+
+- [18. Deployment and Operations Best Practices](#18-deployment-and-operations-best-practices)
+  - [18.1 Use CI/CD](#181-use-cicd)
+  - [18.2 Use progressive delivery](#182-use-progressive-delivery)
+  - [18.3 Make rollback safe](#183-make-rollback-safe)
+  - [18.4 Use infrastructure as code](#184-use-infrastructure-as-code)
+  - [18.5 Define runbooks](#185-define-runbooks)
+
+- [19. Documentation Best Practices](#19-documentation-best-practices)
+  - [19.1 Keep documentation close to code](#191-keep-documentation-close-to-code)
+  - [19.2 Use C4 model views](#192-use-c4-model-views)
+  - [19.3 Document decisions, not just diagrams](#193-document-decisions-not-just-diagrams)
+  - [19.4 Maintain an architecture catalog](#194-maintain-an-architecture-catalog)
+  - [19.5 Keep documentation current](#195-keep-documentation-current)
+
+- [20. Governance Best Practices](#20-governance-best-practices)
+  - [20.1 Use lightweight governance](#201-use-lightweight-governance)
+  - [20.2 Define architectural guardrails](#202-define-architectural-guardrails)
+  - [20.3 Use fitness functions](#203-use-fitness-functions)
+  - [20.4 Review high-risk changes](#204-review-high-risk-changes)
+
+- [21. Common Architectural Trade-offs](#21-common-architectural-trade-offs)
+  - [21.1 Consistency vs Availability](#211-consistency-vs-availability)
+  - [21.2 Latency vs Durability](#212-latency-vs-durability)
+  - [21.3 Monolith vs Microservices](#213-monolith-vs-microservices)
+  - [21.4 Synchronous vs Asynchronous](#214-synchronous-vs-asynchronous)
+  - [21.5 Simplicity vs Flexibility](#215-simplicity-vs-flexibility)
+  - [21.6 Security vs Usability](#216-security-vs-usability)
+  - [21.7 Cost vs Resilience](#217-cost-vs-resilience)
+
+- [22. Anti-Patterns](#22-anti-patterns)
+
+- [23. Architecture Review Checklist](#23-architecture-review-checklist)
+  - [23.1 Business Alignment](#231-business-alignment)
+  - [23.2 Requirements](#232-requirements)
+  - [23.3 Structure](#233-structure)
+  - [23.4 Data](#234-data)
+  - [23.5 Integration](#235-integration)
+  - [23.6 Reliability](#236-reliability)
+  - [23.7 Security](#237-security)
+  - [23.8 Observability](#238-observability)
+  - [23.9 Delivery](#239-delivery)
+
+- [24. Production Readiness Checklist](#24-production-readiness-checklist)
+  - [24.1 Functional](#241-functional)
+  - [24.2 Operational](#242-operational)
+  - [24.3 Reliability](#243-reliability)
+  - [24.4 Security](#244-security)
+  - [24.5 Performance](#245-performance)
+  - [24.6 Compliance](#246-compliance)
+
+- [25. Architect Decision Guidance](#25-architect-decision-guidance)
+
+- [26. Change Log](#26-change-log)
+
+---
+
+## Quick Reference Index
+
+| Topic | Reference |
+|---|---|
+| Business-aligned architecture | [3.1 Architecture must serve the business](#31-architecture-must-serve-the-business) |
+| Simplicity | [3.2 Prefer simplicity](#32-prefer-simplicity) |
+| Evolutionary design | [3.3 Design for change](#33-design-for-change) |
+| Maintainability | [3.4 Optimize for maintainability](#34-optimize-for-maintainability) |
+| Coupling and cohesion | [3.5 Make coupling and cohesion explicit](#35-make-coupling-and-cohesion-explicit) |
+| Failure-aware design | [3.6 Design for failure](#36-design-for-failure) |
+| Security by design | [3.7 Make security part of the architecture](#37-make-security-part-of-the-architecture) |
+| Observability by design | [3.8 Design for observability](#38-design-for-observability) |
+| Evidence-based decisions | [3.9 Use evidence-based architecture](#39-use-evidence-based-architecture) |
+| Architecture decision process | [4. Architecture Decision Process](#4-architecture-decision-process) |
+| ADR template | [4.5 ADR Template](#45-adr-template) |
+| Functional requirements | [5.1 Functional requirements](#51-functional-requirements) |
+| Non-functional requirements | [5.2 Non-functional requirements](#52-non-functional-requirements) |
+| Quality attribute scenarios | [5.3 Define measurable quality attribute scenarios](#53-define-measurable-quality-attribute-scenarios) |
+| Requirement prioritization | [5.4 Prioritize conflicting requirements](#54-prioritize-conflicting-requirements) |
+| System context design | [6.1 Start with system context](#61-start-with-system-context) |
+| Container and service design | [6.2 Define containers and services](#62-define-containers-and-services) |
+| Component boundaries | [6.3 Define component boundaries](#63-define-component-boundaries) |
+| Data flow design | [6.4 Define data flows](#64-define-data-flows) |
+| Failure scenario design | [6.5 Define failure scenarios](#65-define-failure-scenarios) |
+| Operational scenario design | [6.6 Define operational scenarios](#66-define-operational-scenarios) |
+| Monolith guidance | [7.1 Monolithic Architecture](#71-monolithic-architecture) |
+| Modular monolith guidance | [7.2 Modular Monolith](#72-modular-monolith) |
+| Microservices guidance | [7.3 Microservices](#73-microservices) |
+| Event-driven architecture | [7.4 Event-Driven Architecture](#74-event-driven-architecture) |
+| Serverless architecture | [7.5 Serverless Architecture](#75-serverless-architecture) |
+| Layered architecture | [7.6 Layered Architecture](#76-layered-architecture) |
+| Hexagonal architecture | [7.7 Hexagonal Architecture / Ports and Adapters](#77-hexagonal-architecture-ports-and-adapters) |
+| CQRS | [7.8 CQRS](#78-cqrs) |
+| Event sourcing | [7.9 Event Sourcing](#79-event-sourcing) |
+| Bounded contexts | [8.1 Use bounded contexts](#81-use-bounded-contexts) |
+| Ubiquitous language | [8.2 Use ubiquitous language](#82-use-ubiquitous-language) |
+| Aggregate design | [8.3 Model aggregates intentionally](#83-model-aggregates-intentionally) |
+| Domain events | [8.4 Use domain events](#84-use-domain-events) |
+| Anti-corruption layer | [8.5 Use anti-corruption layers](#85-use-anti-corruption-layers) |
+| API style selection | [9.1 Choose the right API style](#91-choose-the-right-api-style) |
+| API contracts | [9.2 Design explicit contracts](#92-design-explicit-contracts) |
+| API versioning | [9.3 Use versioning carefully](#93-use-versioning-carefully) |
+| Idempotent APIs | [9.4 Design safe and idempotent APIs](#94-design-safe-and-idempotent-apis) |
+| API error contract | [9.5 Use consistent error contracts](#95-use-consistent-error-contracts) |
+| API pagination | [9.6 Use pagination for collections](#96-use-pagination-for-collections) |
+| API protection | [9.7 Protect APIs](#97-protect-apis) |
+| Data model selection | [10.1 Choose the right data model](#101-choose-the-right-data-model) |
+| Normalization and denormalization | [10.2 Normalize and denormalize intentionally](#102-normalize-and-denormalize-intentionally) |
+| Data ownership | [10.3 Define ownership of data](#103-define-ownership-of-data) |
+| Avoid shared databases | [10.4 Avoid shared databases between services](#104-avoid-shared-databases-between-services) |
+| Schema evolution | [10.5 Design for schema evolution](#105-design-for-schema-evolution) |
+| Caching strategy | [10.6 Use caching carefully](#106-use-caching-carefully) |
+| Consistency strategy | [10.7 Define consistency requirements](#107-define-consistency-requirements) |
+| Sync vs async integration | [11.1 Choose synchronous or asynchronous communication intentionally](#111-choose-synchronous-or-asynchronous-communication-intentionally) |
+| Idempotent consumers | [11.2 Make message consumers idempotent](#112-make-message-consumers-idempotent) |
+| Dead-letter queues | [11.3 Use dead-letter queues](#113-use-dead-letter-queues) |
+| Outbox pattern | [11.4 Use the outbox pattern](#114-use-the-outbox-pattern) |
+| Saga pattern | [11.5 Use sagas for distributed workflows](#115-use-sagas-for-distributed-workflows) |
+| Avoid chatty integration | [11.6 Avoid chatty integration](#116-avoid-chatty-integration) |
+| Performance targets | [12.1 Define performance targets](#121-define-performance-targets) |
+| Stateless services | [12.2 Design stateless services where possible](#122-design-stateless-services-where-possible) |
+| Partitioning | [12.3 Partition work](#123-partition-work) |
+| Strategic caching | [12.4 Use caching strategically](#124-use-caching-strategically) |
+| Backpressure | [12.5 Use backpressure](#125-use-backpressure) |
+| Performance testing | [12.6 Test performance early](#126-test-performance-early) |
+| SLIs, SLOs, and SLAs | [13.1 Define SLIs, SLOs, and SLAs](#131-define-slis-slos-and-slas) |
+| Redundancy | [13.2 Design redundancy](#132-design-redundancy) |
+| Timeouts | [13.3 Use timeouts everywhere](#133-use-timeouts-everywhere) |
+| Safe retries | [13.4 Use retries safely](#134-use-retries-safely) |
+| Circuit breakers | [13.5 Use circuit breakers](#135-use-circuit-breakers) |
+| Graceful degradation | [13.6 Use graceful degradation](#136-use-graceful-degradation) |
+| Disaster recovery | [13.7 Define disaster recovery](#137-define-disaster-recovery) |
+| Least privilege | [14.1 Apply least privilege](#141-apply-least-privilege) |
+| Authentication | [14.2 Use strong authentication](#142-use-strong-authentication) |
+| Authorization | [14.3 Use explicit authorization](#143-use-explicit-authorization) |
+| Encryption | [14.4 Encrypt data in transit and at rest](#144-encrypt-data-in-transit-and-at-rest) |
+| Secrets management | [14.5 Manage secrets properly](#145-manage-secrets-properly) |
+| Threat modeling | [14.6 Model threats](#146-model-threats) |
+| Logs, metrics, and traces | [15.1 Use logs, metrics, and traces together](#151-use-logs-metrics-and-traces-together) |
+| Golden signals | [15.2 Define golden signals](#152-define-golden-signals) |
+| Actionable alerts | [15.3 Make alerts actionable](#153-make-alerts-actionable) |
+| Business observability | [15.4 Include business observability](#154-include-business-observability) |
+| Correlation IDs | [15.5 Use correlation IDs](#155-use-correlation-ids) |
+| Incremental delivery | [16.1 Prefer incremental delivery](#161-prefer-incremental-delivery) |
+| Trunk-based development | [16.2 Use trunk-based development](#162-use-trunk-based-development) |
+| Feature flags | [16.3 Use feature flags](#163-use-feature-flags) |
+| Technical debt | [16.4 Manage technical debt consciously](#164-manage-technical-debt-consciously) |
+| Deprecation strategy | [16.5 Design for deprecation](#165-design-for-deprecation) |
+| Test pyramid | [17.1 Use a balanced test pyramid](#171-use-a-balanced-test-pyramid) |
+| Boundary testing | [17.2 Test architectural boundaries](#172-test-architectural-boundaries) |
+| Contract testing | [17.3 Use contract testing](#173-use-contract-testing) |
+| Failure testing | [17.4 Test failure scenarios](#174-test-failure-scenarios) |
+| Migration testing | [17.5 Test migrations and data changes](#175-test-migrations-and-data-changes) |
+| CI/CD | [18.1 Use CI/CD](#181-use-cicd) |
+| Progressive delivery | [18.2 Use progressive delivery](#182-use-progressive-delivery) |
+| Safe rollback | [18.3 Make rollback safe](#183-make-rollback-safe) |
+| Infrastructure as code | [18.4 Use infrastructure as code](#184-use-infrastructure-as-code) |
+| Runbooks | [18.5 Define runbooks](#185-define-runbooks) |
+| Documentation near code | [19.1 Keep documentation close to code](#191-keep-documentation-close-to-code) |
+| C4 model | [19.2 Use C4 model views](#192-use-c4-model-views) |
+| ADR documentation | [19.3 Document decisions, not just diagrams](#193-document-decisions-not-just-diagrams) |
+| Architecture catalog | [19.4 Maintain an architecture catalog](#194-maintain-an-architecture-catalog) |
+| Lightweight governance | [20.1 Use lightweight governance](#201-use-lightweight-governance) |
+| Architectural guardrails | [20.2 Define architectural guardrails](#202-define-architectural-guardrails) |
+| Fitness functions | [20.3 Use fitness functions](#203-use-fitness-functions) |
+| High-risk review | [20.4 Review high-risk changes](#204-review-high-risk-changes) |
+| Trade-off analysis | [21. Common Architectural Trade-offs](#21-common-architectural-trade-offs) |
+| Consistency vs availability | [21.1 Consistency vs Availability](#211-consistency-vs-availability) |
+| Monolith vs microservices | [21.3 Monolith vs Microservices](#213-monolith-vs-microservices) |
+| Sync vs async | [21.4 Synchronous vs Asynchronous](#214-synchronous-vs-asynchronous) |
+| Anti-patterns | [22. Anti-Patterns](#22-anti-patterns) |
+| Architecture review checklist | [23. Architecture Review Checklist](#23-architecture-review-checklist) |
+| Production readiness checklist | [24. Production Readiness Checklist](#24-production-readiness-checklist) |
+| Decision guidance | [25. Architect Decision Guidance](#25-architect-decision-guidance) |
+| Change log | [26. Change Log](#26-change-log) |
 ---
 id: system-design-software-architecture-best-practices
 title: System Design and Software Architecture Best Practices
@@ -1998,3 +2299,5 @@ A system is production-ready when:
 | Date | Version | Change | Owner |
 |---|---:|---|---|
 | 2026-08-15 | 1.0 | Initial System Design and Software Architecture Best Practices document | Software Architect |id deparmetn
+
+
