@@ -34,3 +34,6 @@ https://github.com/iluwatar/java-design-patterns/tree/master
 
 # Security spring 
 [sa ‐ Security spring boot](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-Security-spring-boot)
+
+#System design
+[sa ‐ Summary System Design](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-Summary-System-Design)
