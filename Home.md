@@ -14,7 +14,7 @@ https://github.com/iluwatar/java-design-patterns/tree/master
 [Contract First](https://github.com/ealvarerp/apigateway/wiki/Contract-First)
 
 
-# MICROSERVICES 
+# Microservices
 - Patterns [ms ‐ Microservices Patterns](https://github.com/ealvarerp/apigateway/wiki/ms-%E2%80%90-Microservices-Patterns)
 - Framework [ms ‐ Governance Framework](https://github.com/ealvarerp/apigateway/wiki/ms-%E2%80%90-Governance-Framework)
 # Software Architecture
@@ -23,7 +23,7 @@ https://github.com/iluwatar/java-design-patterns/tree/master
 # Kong API
 - Kong (https://github.com/ealvarerp/apigateway/wiki/Kong-API)
 
-# kafka
+# Kafka
 [Summary](https://github.com/ealvarerp/apigateway/wiki/Kafka-Best-Practices-%E2%80%90-Summary)
 [Best practice](https://github.com/ealvarerp/apigateway/wiki/kafka-best-practice)
 
