@@ -4,7 +4,7 @@ This specification clarifies the technical and conceptual differences between th
 
 ---
 
-## 🎨 1. Structural Layering Diagram
+##  1. Structural Layering Diagram
 
 This block diagram illustrates how REST provides the absolute architectural constraints, while an API REST is the technical envelope that maps those constraints into real HTTP network code.
 
@@ -42,7 +42,7 @@ graph TD
 
 ---
 
-## 📊 2. Core Differences Matrix
+##  2. Core Differences Matrix
 
 | Feature / Criteria | REST (Representational State Transfer) | API REST (RESTful API) |
 | :--- | :--- | :--- |
