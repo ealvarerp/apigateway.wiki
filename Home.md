@@ -41,4 +41,6 @@ https://github.com/iluwatar/java-design-patterns/tree/master
 [sa ‐ Summary System Design](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-Summary-System-Design)
 ## Anotaciones[sb 
 ‐ Spring Boot Annotations Reference for](https://github.com/ealvarerp/apigateway/wiki/sb-%E2%80%90Spring-Boot-Annotations-Reference-for-Large%E2%80%90Scale-Systems)
+## Spring Boot Security Architecture
+[sb ‐ Spring Boot Security Architecture (Lar](https://github.com/ealvarerp/apigateway/wiki/sb-%E2%80%90-Spring-Boot-Security-Architecture-(Large%E2%80%90Scale---Microservices))
 
