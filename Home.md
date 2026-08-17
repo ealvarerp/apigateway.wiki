@@ -39,3 +39,6 @@ https://github.com/iluwatar/java-design-patterns/tree/master
 
 #System design
 [sa ‐ Summary System Design](https://github.com/ealvarerp/apigateway/wiki/sa-%E2%80%90-Summary-System-Design)
+## Anotaciones[sb 
+‐ Spring Boot Annotations Reference for](https://github.com/ealvarerp/apigateway/wiki/sb-%E2%80%90Spring-Boot-Annotations-Reference-for-Large%E2%80%90Scale-Systems)
+
